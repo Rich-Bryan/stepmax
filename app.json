@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "StepMaxing",
+    "slug": "stepmaxing",
+    "scheme": "stepmaxing",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "plugins": [
+      "expo-router",
+      "expo-dev-client",
+      "expo-sqlite",
+      "react-native-health-connect",
+      ["expo-build-properties", { "android": { "compileSdkVersion": 36, "targetSdkVersion": 36, "minSdkVersion": 26 } }],
+      [
+        "@kingstinct/react-native-healthkit",
+        {
+          "NSHealthShareUsageDescription": "StepMaxing reads your daily step count to update your walking goal and companion.",
+          "NSHealthUpdateUsageDescription": "StepMaxing does not write health data.",
+          "background": false
+        }
+      ]
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.stepmaxing.app",
+      "entitlements": { "com.apple.developer.healthkit": true }
+    },
+    "android": {
+      "package": "com.stepmaxing.app",
+      "edgeToEdgeEnabled": true,
+      "permissions": ["android.permission.health.READ_STEPS"],
+      "queries": { "packages": ["com.google.android.apps.healthdata", "com.android.healthconnect.controller"] }
+    }
+  }
+}
