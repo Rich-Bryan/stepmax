@@ -1,13 +1,25 @@
 import { Platform } from 'react-native';
+import { isRunningInExpoGo } from 'expo';
+
+const expoGo = isRunningInExpoGo();
+export const stepSource = Platform.OS === 'ios'
+  ? (expoGo ? 'iPhone pedometer' : 'Apple Health')
+  : 'Health Connect';
+
+async function getProvider() {
+  if (expoGo) {
+    if (Platform.OS === 'ios') return import('./pedometer');
+    throw new Error('Health Connect requires the StepMaxing Android development build.');
+  }
+  if (Platform.OS === 'ios') return import('./healthkit');
+  if (Platform.OS === 'android') return import('./healthconnect');
+  throw new Error('Open StepMaxing on your phone to connect step tracking.');
+}
 
 export async function readTodaySteps(): Promise<number> {
-  if (Platform.OS === 'ios') return (await import('./healthkit')).readTodaySteps();
-  if (Platform.OS === 'android') return (await import('./healthconnect')).readTodaySteps();
-  throw new Error('Step tracking is available in the iOS and Android app builds.');
+  return (await getProvider()).readTodaySteps();
 }
 
 export async function connectHealth(): Promise<number> {
-  if (Platform.OS === 'ios') return (await import('./healthkit')).connectHealth();
-  if (Platform.OS === 'android') return (await import('./healthconnect')).connectHealth();
-  throw new Error('Connect Apple Health or Health Connect from an iOS or Android device.');
+  return (await getProvider()).connectHealth();
 }

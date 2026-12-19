@@ -1,3 +1,4 @@
+import './pkce';
 import 'expo-sqlite/localStorage/install';
 import { AppState, Platform } from 'react-native';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
@@ -13,6 +14,7 @@ export const supabase: SupabaseClient | null = backendConfigured
         autoRefreshToken: true,
         persistSession: true,
         detectSessionInUrl: Platform.OS === 'web',
+        flowType: 'pkce',
       },
     })
   : null;

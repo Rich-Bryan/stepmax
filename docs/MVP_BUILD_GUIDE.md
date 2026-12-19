@@ -4,10 +4,10 @@
 
 StepMaxing now has an account-gated daily app flow:
 
-- Email/password registration, sign-in, persistent Supabase session, and sign-out.
+- Google sign-in, persistent Supabase session, and sign-out. Google OAuth requires provider setup in Google Cloud and Supabase.
 - SQLite cache for each account and cloud sync for profile, game state, and daily step summaries.
 - iOS HealthKit and Android Health Connect readers for the current local day's aggregate steps; adapters load only when requested/previously connected.
-- A configurable daily step goal, step-milestone XP/coins, daily quest, level progress, and named growing companion.
+- A 6,000-step daily goal and a 10,000-step stretch goal, step rewards, a daily quest, and a named growing companion.
 - Supabase SQL migration with row-level security.
 
 The app is configured for native modules and **must run in a development build for real phone step access**. Expo Go is suitable for checking the UI and auth only. Sync happens when the app opens and when the user taps the refresh button. Background refresh remains subject to iOS/Android scheduling and permissions.
@@ -19,7 +19,8 @@ The app is configured for native modules and **must run in a development build f
 3. Copy `.env.example` to `.env.local`.
 4. Add `EXPO_PUBLIC_SUPABASE_URL` and the project's publishable key in `.env.local`.
 5. Restart Expo. Never place a Supabase secret key or database password in app environment variables.
-6. In Supabase Auth settings, choose whether new email/password accounts must confirm email. The app displays the confirmation prompt when email confirmation is enabled.
+6. For browser testing, allow the exact web origin in Supabase Redirect URLs.
+7. To enable Google sign-in, create a Google OAuth web client, register the Supabase Auth callback URI shown in the Google provider settings, and paste the client ID and secret into Supabase Auth. Add `stepmaxing://auth/callback` to Supabase's Additional Redirect URLs. Use a signed development build for native Google sign-in.
 
 The client includes only the public publishable key. All user tables enforce `auth.uid() = user_id` through RLS, so a signed-in user can only access their own records.
 
@@ -47,7 +48,7 @@ For iOS, use macOS with Xcode and run `npx expo run:ios`. Native HealthKit/Healt
 3. The app syncs the profile, game state JSON, and aggregate daily total to Supabase. Raw health samples are never uploaded.
 4. Each new 1,000-step threshold awards 10 XP and 2 coins. Repeated syncs of the same or lower total do not award the same threshold again that day.
 5. The 6,000-step quest can be claimed once per local day for 50 XP and 20 coins.
-6. Pip's display stage follows earned XP. The profile tab lets the user adjust their daily goal and sign out.
+6. The pet's stage follows earned XP. Profile shows both step targets and lets the user sign out.
 
 ## Backend schema
 
@@ -71,7 +72,7 @@ RLS is enabled on every table with user-owned select/insert/update/delete polici
 
 ## Files to start with
 
-- `app/index.tsx`: authentication and primary app screens.
+- `app/index.tsx`: Google authentication, callback handling, and primary app screens.
 - `lib/supabase.ts`: persistent Supabase client.
 - `lib/store.ts`: local cache and cloud sync.
 - `lib/health.ts`: lazy platform loader; `lib/healthkit.ts` / `lib/healthconnect.ts`: platform step providers.

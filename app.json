@@ -12,7 +12,16 @@
       "expo-dev-client",
       "expo-sqlite",
       "react-native-health-connect",
-      ["expo-build-properties", { "android": { "compileSdkVersion": 36, "targetSdkVersion": 36, "minSdkVersion": 26 } }],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 36,
+            "minSdkVersion": 26
+          }
+        }
+      ],
       [
         "@kingstinct/react-native-healthkit",
         {
@@ -25,13 +34,44 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.stepmaxing.app",
-      "entitlements": { "com.apple.developer.healthkit": true }
+      "entitlements": {
+        "com.apple.developer.healthkit": true
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.stepmaxing.app",
       "edgeToEdgeEnabled": true,
-      "permissions": ["android.permission.health.READ_STEPS"],
-      "queries": { "packages": ["com.google.android.apps.healthdata", "com.android.healthconnect.controller"] }
+      "permissions": [
+        "android.permission.health.READ_STEPS",
+        "android.permission.health.READ_STEPS"
+      ],
+      "queries": {
+        "packages": [
+          "com.google.android.apps.healthdata",
+          "com.android.healthconnect.controller",
+          "com.google.android.apps.healthdata",
+          "com.android.healthconnect.controller"
+        ]
+      }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "5d4faeef-ff75-456d-8144-7e27e6bbd98f"
+      }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/5d4faeef-ff75-456d-8144-7e27e6bbd98f"
     }
   }
 }
